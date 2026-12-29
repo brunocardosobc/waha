@@ -12,7 +12,7 @@ permissions:
 
 env:
   IMAGE: ghcr.io/brunocardosobc/waha
-  TAG: 2026.11.1-gows-chatwoot-bot-fix
+  TAG: 2026.11.1-gows-chatwoot-bot-fix-v2
 
 jobs:
   build:
@@ -53,7 +53,7 @@ jobs:
           labels: |
             org.opencontainers.image.source=https://github.com/brunocardosobc/waha
             org.opencontainers.image.revision=${{ github.sha }}
-            org.opencontainers.image.title=WAHA GOWS with ChatWoot @bot fix
+            org.opencontainers.image.title=WAHA GOWS with ChatWoot @bot and interactive message fixes
           build-args: |
             USE_BROWSER=none
             WHATSAPP_DEFAULT_ENGINE=GOWS
@@ -86,9 +86,11 @@ jobs:
             const fs = require("fs");
             const jids = fs.readFileSync("/app/dist/core/utils/jids.js", "utf8");
             const contact = fs.readFileSync("/app/dist/apps/chatwoot/contacts/WhatsAppContactInfo.js", "utf8");
+            const interactive = fs.readFileSync("/app/dist/apps/chatwoot/messages/to/chatwoot/InteractiveMessage.js", "utf8");
             if (!jids.includes("isJidBot")) throw new Error("isJidBot missing");
             if (!contact.includes("BotContactInfo")) throw new Error("BotContactInfo missing");
-            console.log("ChatWoot @bot patch present");
+            if (!interactive.includes("InteractiveMessage")) throw new Error("InteractiveMessage missing");
+            console.log("ChatWoot @bot and interactive message patches present");
           '
 
       - name: Inspect manifest
