@@ -12,7 +12,7 @@ permissions:
 
 env:
   IMAGE: ghcr.io/brunocardosobc/waha
-  TAG: 2026.11.1-gows-chatwoot-bot-fix-v3
+  TAG: 2026.11.1-gows-chatwoot-bot-fix-v4
 
 jobs:
   build:
