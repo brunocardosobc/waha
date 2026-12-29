@@ -2,6 +2,9 @@ name: Build ChatWoot bot fix image
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - build/chatwoot-bot-gows-image
 
 permissions:
   contents: read
